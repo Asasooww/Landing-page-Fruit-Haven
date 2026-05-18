@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Haven – Jus Segar & Buah Potong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #b20024;
+      --primary-dark: #A81C29;
+      --primary-container: #d62839;
+      --primary-light: #F5E8EA;
+      --secondary: #286b34;
+      --secondary-light: #EAF4EC;
+      --secondary-container: #abf4ae;
+      --tertiary: #7a4f00;
+      --bg: #fff8f1;
+      --cream-mid: #FAEBD7;
+      --cream-dark: #F5ECD9;
+      --surface: #fff8f1;
+      --surface-low: #f9f3eb;
+      --surface-container: #f4ede5;
+      --on-surface: #1e1b17;
+      --text-dark: #1A1A1A;
+      --text-mid: #444444;
+      --outline: #906f6e;
+      --outline-variant: #e4bdbc;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 12px 30px rgba(0,0,0,0.10);
+      --shadow-primary: 0 8px 24px rgba(214,40,57,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,248,241,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 99px;
+    }
+
+    .nav-links a.active { color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 9999px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(168,28,41,0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-dark);
+      border: 2px solid var(--cream-dark);
+      padding: 12px 28px;
+      border-radius: 9999px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 72px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-mid);
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-img {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4/3;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* hero image placeholder */
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #faebd7 0%, #f5ead5 50%, #edd9b8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    /* ── PROBLEM / SOLUTION ── */
+    .problem-solution {
+      background: var(--surface-low);
+      padding: 72px 40px;
+    }
+
+    .ps-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .ps-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--cream-dark);
+    }
+
+    .ps-card.solution {
+      background: var(--secondary-light);
+      border-color: var(--secondary-container);
+    }
+
+    .ps-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
+
+    .ps-tag.problem { background: var(--primary-light); color: var(--primary); }
+    .ps-tag.solution { background: var(--secondary-container); color: var(--secondary); }
+
+    .ps-card h2 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .ps-card.solution h2 { color: var(--secondary); }
+
+    .ps-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+    .ps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-mid);
+    }
+
+    .ps-list li .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── MENU ── */
+    .menu-section {
+      padding: 72px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 { font-size: 42px; font-weight: 900; display: flex; align-items: center; gap: 12px; }
+    .section-header p { font-size: 16px; color: var(--text-mid); margin-top: 8px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--cream-dark);
+      transition: box-shadow 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+
+    .menu-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .menu-card:hover .menu-img img { transform: scale(1.08); }
+
+    .menu-img {
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--cream-dark);
+      position: relative;
+    }
+
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+
+    .menu-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      background: linear-gradient(135deg, #faebd7, #f0dfc4);
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .badge-favorit { background: var(--primary-light); color: var(--primary); }
+    .badge-fresh { background: var(--secondary-container); color: var(--secondary); }
+    .badge-custom { background: #fff3e9; color: var(--tertiary); }
+
+    .menu-body { padding: 16px; }
+
+    .menu-body h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-price { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .menu-price.green { color: var(--secondary); }
+
+    .btn-add {
+      width: 32px; height: 32px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-add:hover { background: var(--primary-dark); transform: scale(1.12); }
+    .btn-add.green-btn { background: var(--secondary); box-shadow: 0 4px 14px rgba(40,107,52,0.35); }
+
+    /* ── FAQ ── */
+    .faq-section {
+      background: var(--surface-low);
+      padding: 72px 40px;
+    }
+
+    .faq-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .faq-inner h2 { font-size: 42px; font-weight: 900; margin-bottom: 10px; }
+    .faq-inner > p { font-size: 16px; color: var(--text-mid); margin-bottom: 40px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+
+    .faq-item {
+      background: #fff;
+      border: 2px solid var(--cream-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item.open { border-color: var(--outline-variant); }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      user-select: none;
+    }
+
+    .faq-chevron {
+      width: 24px; height: 24px;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); background: var(--primary-light); color: var(--primary); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+      font-size: 15px;
+      color: var(--text-mid);
+      padding: 0 24px;
+    }
+
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      padding: 40px;
+      background: var(--bg);
+    }
+
+    .cta-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--primary);
+      border-radius: 24px;
+      padding: 48px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-text h3 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .cta-text p { font-size: 15px; color: rgba(255,255,255,0.8); }
+
+    .btn-wa {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 9999px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-wa:hover { background: var(--green-dark, #2A5C32); transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--on-surface, #1e1b17);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    .footer-icons { display: flex; gap: 12px; }
+
+    .footer-icon {
+      width: 36px; height: 36px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .footer-icon:hover { background: rgba(255,255,255,0.2); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-content { animation: fadeUp 0.7s ease both; }
+    .hero-img { animation: fadeUp 0.7s 0.2s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 20px; min-height: auto; }
+      .hero h1 { font-size: 36px; }
+      .hero-img { order: -1; }
+      .ps-grid { grid-template-columns: 1fr; padding: 0; }
+      .problem-solution { padding: 48px 20px; }
+      .menu-section { padding: 48px 20px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .faq-section { padding: 48px 20px; }
+      .cta-banner { padding: 20px; }
+      .cta-inner { flex-direction: column; padding: 36px 28px; text-align: center; }
+      footer { padding: 40px 20px 24px; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 540px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="logo.jpg" alt="Fruit Haven Logo" style="height:44px;width:auto;object-fit:contain;" /></a>
+  <ul class="nav-links">
+    <li><a href="#menu" class="active">Menu</a></li>
+    <li><a href="#manfaat">Manfaat</a></li>
+    <li><a href="#promo">Promo</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#cta" class="btn-primary">Pesan Sekarang</a>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--bg);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 100% Organik & Segar</div>
+      <h1>Nikmati Jus Segar &amp; <span>Buah Potong</span> Setiap Hari</h1>
+      <p>Sehat tidak harus mahal. Mulai dari Rp 5.000, penuhi kebutuhan vitamin harianmu dengan buah pilihan.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Lihat Menu 🍉</a>
+        <a href="#lokasi" class="btn-ghost">Lokasi Kami</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="jus-suka-suka.jpg" alt="Jus Segar Fruit Haven" style="width:100%;height:100%;object-fit:cover;" />
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="problem-solution" id="manfaat">
+  <div class="ps-grid">
+    <div class="ps-card">
+      <span class="ps-tag problem">Masalah Umum</span>
+      <h2>Sering merasa lemas &amp; kurang fokus?</h2>
+      <ul class="ps-list">
+        <li><span class="icon">❌</span> Kurang asupan serat dan vitamin harian</li>
+        <li><span class="icon">❌</span> Terlalu banyak konsumsi minuman dengan buatan</li>
+        <li><span class="icon">❌</span> Sulit mencari buah segar yang sudah siap makan</li>
+      </ul>
+    </div>
+    <div class="ps-card solution">
+      <span class="ps-tag solution">Solusi Fruit Haven</span>
+      <h2>Kembalikan energi tubuhmu secara alami</h2>
+      <ul class="ps-list">
+        <li><span class="icon">✅</span> 100% buah asli tanpa tambahan gula</li>
+        <li><span class="icon">✅</span> Praktis &amp; higienis, siap dinikmati kapan saja</li>
+        <li><span class="icon">✅</span> Harga terjangkau untuk gaya hidup sehat setiap hari</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <h2>Menu Pilihan Kami 🧃</h2>
+    <p>Pilih kesegaranmu hari ini</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="jus-mangga.png" alt="Jus Mangga Madu" style="width:100%;height:100%;object-fit:cover;" />
+        <span class="menu-badge badge-favorit">FAVORIT</span>
+      </div>
+      <div class="menu-body">
+        <h3>Jus Mangga Madu</h3>
+        <div class="menu-footer">
+          <span class="menu-price">Rp 8.000</span>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="buah-potong.jpg" alt="Buah Potong Mix" style="width:100%;height:100%;object-fit:cover;" />
+        <span class="menu-badge badge-fresh">FRESH CUT ✨</span>
+      </div>
+      <div class="menu-body">
+        <h3>Buah Potong Mix</h3>
+        <div class="menu-footer">
+          <span class="menu-price green">Mulai dari Rp 5.000</span>
+          <button class="btn-add green-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="green-detox.png" alt="Green Detox" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="menu-body">
+        <h3>Green Detox</h3>
+        <div class="menu-footer">
+          <span class="menu-price">Rp 10.000</span>
+          <button class="btn-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img">
+        <img src="jus-suka-suka.jpg" alt="Jus Suka-Suka" style="width:100%;height:100%;object-fit:cover;" />
+        <span class="menu-badge badge-custom">Custom ✦</span>
+      </div>
+      <div class="menu-body">
+        <h3>Jus Suka-Suka</h3>
+        <div class="menu-footer">
+          <span class="menu-price green">Mulai dari Rp 5.000</span>
+          <button class="btn-add green-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <h2>Pertanyaan Umum (FAQ)</h2>
+    <p>Segala hal yang ingin kamu ketahui tentang kesegaran kami</p>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah buah yang segar setiap hari?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Tentu saja, buah yang kami gunakan selalu fresh setiap hari untuk menjamin kualitas dan keamanan konsumsi.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah ada tambahan gula pada jus?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Kami tidak menambahkan gula. Rasa manis didapatkan secara alami dari buah matang atau madu murni (opsional).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bisa pesan untuk acara kantor?
+          <span class="faq-chevron">▾</span>
+        </div>
+        <div class="faq-a">Tentu! Kami menyediakan paket catering sehat untuk berbagai acara. Silakan hubungi WhatsApp kami untuk penawaran khusus.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="cta">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h3>Ingin Pesan Sekarang?</h3>
+      <p>Dapatkan harga spesial setiap hari 😊</p>
+    </div>
+    <a href="https://wa.me/6281234567890" class="btn-wa" target="_blank">
+      💬 Pesan via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo"><img src="logo.jpg" alt="Fruit Haven" style="height:40px;width:auto;object-fit:contain;filter:brightness(0) invert(1);" /></div>
+      <ul class="footer-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Kontak WhatsApp</a></li>
+        <li><a href="#">Lokasi Gerai</a></li>
+      </ul>
+      <div class="footer-icons">
+        <div class="footer-icon">📸</div>
+        <div class="footer-icon">🔗</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Fruit Haven. Segar Setiap Hari.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
